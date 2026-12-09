@@ -5,8 +5,12 @@ alias gitl="git log --graph --pretty=format:'%Cred%h%Creset %an: %s - %Creset %C
 alias gits="git status -sb"
 alias gitd="git diff"
 
-eval "$(uv generate-shell-completion bash)"
-eval "$(uvx --generate-shell-completion bash)"
+if command -v uv >/dev/null; then
+  eval "$(uv generate-shell-completion bash)"
+  eval "$(uvx --generate-shell-completion bash)"
+fi
 
-[[ -f /usr/share/bash-preexec/bash-preexec.sh ]] && source /usr/share/bash-preexec/bash-preexec.sh
-eval "$(atuin init bash)"
+if command -v atuin >/dev/null; then
+  [[ -f /usr/share/bash-preexec/bash-preexec.sh ]] && source /usr/share/bash-preexec/bash-preexec.sh
+  eval "$(atuin init bash)"
+fi
